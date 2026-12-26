@@ -62,7 +62,7 @@ export type Resolved =
  * Their uploads load too, at every depth, since an upload is a public file and never a scoped record.
  */
 export async function resolvePath(raw: string, drafts: readonly Draft[] = []): Promise<Resolved> {
-  const url = new URL(raw, 'http://site');
+  const url = new URL(`http://site${raw}`);
   const split = splitLocale(url.pathname);
   if (isUndefined(split)) {
     return (await redirectOf(url)) ?? (await missIn(useConfig().collections.defaultLocale, drafts));

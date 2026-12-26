@@ -272,6 +272,11 @@ describe('resolve', () => {
     strictEqual(body.record.content[0].fields.attachment, null);
   });
 
+  it('misses a path that opens with two slashes', async () => {
+    const { body } = await app.get('/cms/routes/resolve?path=//example.test/about');
+    strictEqual(body.kind, 'notFound');
+  });
+
   it('answers 400 for a path that is not a site path', async () => {
     strictEqual((await app.get('/cms/routes/resolve?path=about')).status, 400);
     strictEqual((await app.get('/cms/routes/resolve')).status, 400);
